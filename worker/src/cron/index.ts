@@ -18,6 +18,7 @@ import { syncCourierStatuses } from '../services/couriers';
 import { stageCounts } from '../repo/dashboard';
 import { newIncompleteCount } from '../repo/incomplete';
 import { lowStock } from '../repo/inventory';
+import { flushMetaPurchaseOutbox } from '../services/meta-capi';
 
 /** What the owner's morning email lists under "Needs your attention". */
 export async function attentionToday(env: Env, now = new Date()): Promise<string[]> {
@@ -76,6 +77,7 @@ export async function scheduled(controller: ScheduledController, env: Env, ctx?:
   await syncCourierStatuses(env).catch(e => console.warn('courier sync failed', e));
   // Emails that could not go out right away (Resend busy, a rate limit) are retried here.
   await flushEmails(env, 40).catch(e => console.warn('email flush failed', e));
+  await flushMetaPurchaseOutbox(env, 40).catch(e => console.warn('Meta Purchase retry failed', e));
   await purge(env, undefined, tags);
   await flushPurges(env, ctx);
 }

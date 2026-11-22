@@ -249,6 +249,11 @@ api.post('/checkout/place', async c => {
     const v = str((body.utm as Record<string, unknown> | undefined)?.[k], 200);
     if (v) utm[k] = v;
   }
+  const trackingInput = body.utm as Record<string, unknown> | undefined;
+  const fbp = str(trackingInput?.fbp, 500);
+  const fbc = str(trackingInput?.fbc, 500);
+  if (/^fb\.\d+\.\d{10,16}\.\d{1,30}$/.test(fbp)) utm.fbp = fbp;
+  if (/^fb\.\d+\.\d{10,16}\.[A-Za-z0-9._-]{1,300}$/.test(fbc)) utm.fbc = fbc;
   const landingId = posInt(body.landingPageId);
   const landing = landingId ? await landingById(c.env.DB, landingId) : null;
   // Signed in: the receipt and updates go to the account's email, and the address is kept for next time.

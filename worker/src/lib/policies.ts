@@ -15,7 +15,8 @@ export const POLICIES: Record<string, { title: string; body: string[] }> = {
     'If you tap “Use my location” at checkout, your browser’s location is used on your phone to pick your district and is never sent to or stored by us.',
     'Checkout details are saved as you type so our team can help you if an order does not go through. Unfinished checkouts are deleted after 60 days, and you can ask us to delete them sooner.',
     'To stop fraud and fake orders we keep a random device ID in a cookie and a scrambled (hashed) form of your connection’s IP address. These are one signal among several and are never used for advertising.',
-    'We count visits and pages viewed with our own first-party analytics. Ad pixels (Meta, Google) only load when the store enables them, and never fire for pages you did not open.',
+    'We count visits and pages viewed with our own first-party analytics. When enabled, Meta may receive a confirmed website order’s value, currency, items, a SHA-256-hashed phone number and Meta browser identifiers already present in your browser cookies, to measure ads. Unconfirmed, test, staff-entered phone or social-message orders are not sent as website purchases.',
+    'Ad pixels (Meta, Google) only load when the store enables them, and never fire for pages you did not open.',
   ] },
   credits: { title: 'Credits & data sources', body: [
     'Divisions, districts, upazilas, unions, district coordinates and outlines: Bangladesh-geocode by Sayad Md Bayezid Hosan (MIT licence).',

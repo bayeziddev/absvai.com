@@ -38,6 +38,7 @@ import { WA_LABELS, waNumber, whatsappDrafts, type WaKind, type WaOrder } from '
 import { deliveryAreaById, deliveryAreas, saveCourierArea } from '../repo/geo';
 import { settingJson } from '../repo/settings';
 import { editOrder, EDITABLE_STAGES, MAX_EDIT_QTY } from '../services/order-edit';
+import { flushMetaPurchaseOutbox } from '../services/meta-capi';
 
 export const adminOrders = new Hono<AppEnv>();
 
@@ -218,6 +219,7 @@ adminOrders.post('/orders/:id/status', needAny('orders:write', 'orders:pack'), a
   const opts = transitionBody(b);
   if (opts.courier && !(opts.courier in COURIERS)) throw bad('Unknown courier.');
   const r = await changeStatus(c.env, id, to, { actor: 'staff', adminId: c.var.session.adminId, ...opts });
+  if (to === 'confirmed') c.executionCtx.waitUntil(flushMetaPurchaseOutbox(c.env, 1).catch(e => console.warn('Meta Purchase flush failed', e)));
   await audit(c, 'order.status', 'order', id, { to });
   return c.json({ ok: true, ...r });
 });
@@ -240,6 +242,7 @@ adminOrders.post('/orders/bulk', needAny('orders:write', 'orders:pack'), async c
       results.push({ id, ok: false, message: (e as Error).message });
     }
   }
+  if (to === 'confirmed' && results.some(r => r.ok)) c.executionCtx.waitUntil(flushMetaPurchaseOutbox(c.env, 50).catch(e => console.warn('Meta Purchase flush failed', e)));
   await audit(c, 'order.bulk_status', 'order', null, { to, ids, ok: results.filter(r => r.ok).length });
   return c.json({ results, summary: `${results.filter(r => r.ok).length} updated · ${results.filter(r => !r.ok).length} failed` });
 });

@@ -290,6 +290,14 @@ export async function commitTransition(db: D1Database, t: TransitionWrite): Prom
   // Every other statement runs only if the first one wrote this transition's token (the order had not moved meanwhile).
   const guard = `(SELECT last_transition_id FROM orders WHERE id = ${Number(t.orderId)}) = '${token}'`;
   if (t.invoice) stmts.push(db.prepare('INSERT INTO invoices (order_id, invoice_no, total_paisa) VALUES (?, ?, ?) ON CONFLICT(order_id) DO NOTHING').bind(t.orderId, t.invoice.invoiceNo, t.invoice.totalPaisa));
+  // Queue once in the same guarded batch as New → Confirmed. Test and staff-entered
+  // social/phone orders are deliberately excluded from website Purchase reporting.
+  if (t.to === 'confirmed') stmts.push(db.prepare(
+    `INSERT INTO meta_purchase_outbox (order_id, event_id)
+     SELECT id, order_no FROM orders
+      WHERE id = ? AND ${guard} AND status = 'confirmed' AND is_test = 0 AND source IN ('web','landing')
+     ON CONFLICT(order_id) DO NOTHING`,
+  ).bind(t.orderId));
   if (t.stock) {
     for (const it of t.stock.items) {
       if (t.stock.op === 'reserve') {

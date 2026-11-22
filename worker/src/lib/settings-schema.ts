@@ -151,14 +151,14 @@ export const SETTINGS: SettingDef[] = [
   { key: 'incomplete_retention_days', group: 'incomplete', label: 'Delete unconverted incomplete checkouts after (days)', kind: 'int' },
   { key: 'manual_discount_max_percent', group: 'incomplete', label: 'Largest discount a Sales Agent may give on a manual order (%)', kind: 'int' },
 
-  // Secrets: encrypted with SETTINGS_KEY, masked after saving, Super Admin only. Used by the Phase 2 integrations.
+  // Secrets: encrypted with SETTINGS_KEY, masked after saving, Super Admin only.
   // Marketplace (edited on Admin → Sellers, not on the Settings page).
   { key: 'sellers_open', group: 'sellers', label: 'Sellers can register ("Sell with us" shows in the shop menu)', kind: 'bool' },
   { key: 'seller_commission_percent', group: 'sellers', label: 'Commission for new sellers (%)', kind: 'int' },
   { key: 'otp_enabled', group: 'sms', label: 'Ask for an SMS code on Cash on Delivery orders', kind: 'bool', help: 'Works only once an SMS gateway is connected. Until then (and while this is off) customers are not asked for a code: your team calls them to confirm.' },
   { key: 'sms_api_key', group: 'sms', label: 'SMS gateway API key', kind: 'secret' },
   { key: 'sms_sender_id', group: 'sms', label: 'SMS sender ID', kind: 'text', validate: re(/^[A-Za-z0-9 ]{3,11}$/, 'Sender IDs are 3–11 letters or numbers.') },
-  { key: 'capi_access_token', group: 'tracking', label: 'Meta Conversions API access token', kind: 'secret' },
+  { key: 'capi_access_token', group: 'tracking', label: 'Meta Conversions API access token', kind: 'secret', help: 'Used only for confirmed real website orders. Encrypted at rest; never exposed to the browser.' },
   { key: 'steadfast_base_url', group: 'couriers', label: 'Steadfast API address', kind: 'url', help: 'From the API page of your Steadfast panel.', validate: re(/^https:\/\/[\w.-]+(\/[\w./-]*)?$/, 'Paste the https:// address from Steadfast.') },
   { key: 'steadfast_api_key', group: 'couriers', label: 'Steadfast API key', kind: 'secret' },
   { key: 'steadfast_secret_key', group: 'couriers', label: 'Steadfast secret key', kind: 'secret' },

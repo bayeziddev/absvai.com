@@ -549,7 +549,7 @@ export function confirmBlockers(i: ConfirmGuardInput): string[]; // OTP/call, ad
 | bKash Tokenized Checkout, Nagad, SSLCommerz | **Planned P2** (*confirm*; encrypted credential slots exist) |
 | SMS gateway (sender ID in Settings) | **Built** provider-agnostic outbox; messages are logged until a provider is connected (*confirm gateway*) |
 | Turnstile | **Built** (site key + secret as Worker secrets) |
-| Meta Pixel + Conversions API with shared event_id; Purchase only on confirmed orders | **Planned P2** (Pixel ID validated and CSP-gated now) |
+| Meta Pixel browser events plus server-side Conversions API Purchase on first confirmed real web/landing order | **Built**: hashed phone, real `_fbp`/`_fbc` cookies when present, BDT value and item contents; unique durable outbox, retries and no test/manual-order events. Purchase is server-only; no browser Purchase is sent. No historical orders are backfilled. |
 
 ## 23. Food Compliance, Reviews & Honest Claims — **Built** (v1)
 Food cannot be published without a best-before date; claim badges (Organic, Halal, BSTI…) require an uploaded document; health
@@ -634,7 +634,7 @@ and per-template product layouts, Help Center and [OWNER-GUIDE](OWNER-GUIDE.md).
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Templates + smart upload, 3-level categories, edge-cached storefront with prefetch/prerender, one-page COD checkout with address detection, incomplete-order engine, 8-stage pipeline with manual entry, baseline fraud (phone block, velocity, Turnstile, OTP caps), SKU/invoice/barcode generation, bulk invoices and picking list, dashboard cards, branding/delivery/tracking settings | **Built** |
-| 2 | Payment gateways, courier integrations via Queues with verified webhooks and COD reconciliation, full four-layer fraud, auto-assignment + leaderboard, loss report, suppliers and purchases, segments + bulk SMS, coupons and flash sales, landing-page builder, Pixel + CAPI, built-in analytics | Specified here |
+| 2 | Payment gateways, courier integrations via Queues with verified webhooks and COD reconciliation, full four-layer fraud, auto-assignment + leaderboard, loss report, suppliers and purchases, segments + bulk SMS, coupons and flash sales, built-in analytics | Specified here |
 | 3 | POS (offline), accounting and P&L, Business Starter Kits, recipes hub, AI chat, season planning, archiving, PWA install | Specified here |
 
 ## 33. Development & Delivery Conventions
@@ -659,6 +659,7 @@ repository layer** (enforced by a test).
 - [x] Postcode, location (district-level, labelled) and manual detection; no raw GPS stored
 - [x] One incomplete record per session from a valid phone; converted and linked on order
 - [x] 8 stages enforced by the state machine; returns restock only after the warehouse scan
+- [x] Meta Purchase is queued atomically only on the first New → Confirmed transition for a non-test web/landing order; server CAPI retries use the immutable order number, phone is SHA-256 hashed, and no test event code or browser Purchase is used
 - [ ] Courier bulk send with progress and retries; COD reconciliation (Phase 2, *confirm couriers*)
 
 **Security & fraud**

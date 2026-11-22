@@ -213,8 +213,18 @@ function renderSummary(q) {
 const validPhone = () => /^(\+?88)?01[3-9]\d{8}$/.test(form.phone.value.replace(/[\s-]/g, ''));
 let utmCache = null;
 function utm() {
-  if (utmCache) return utmCache;
-  try { utmCache = JSON.parse(sessionStorage.getItem('absvai.utm') || '{}'); } catch { utmCache = {}; }
+  if (!utmCache) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('absvai.utm') || '{}');
+      utmCache = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch { utmCache = {}; }
+  }
+  // Pass through only cookies Meta's Pixel actually set. Never synthesize fbc/fbp values.
+  const cookies = Object.fromEntries(document.cookie.split(';').map(x => x.trim().split(/=(.*)/s).slice(0, 2)));
+  const fbp = cookies._fbp;
+  const fbc = cookies._fbc;
+  if (typeof fbp === 'string' && /^fb\.\d+\.\d{10,16}\.\d{1,30}$/.test(fbp)) utmCache.fbp = fbp;
+  if (typeof fbc === 'string' && /^fb\.\d+\.\d{10,16}\.[A-Za-z0-9._-]{1,300}$/.test(fbc)) utmCache.fbc = fbc;
   return utmCache;
 }
 function snapshot(token) {
