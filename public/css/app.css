@@ -475,8 +475,8 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--husk); text-align: le
 /* ── Forms & checkout ── */
 .field { display: grid; gap: 6px; margin: 0 0 12px; font-size: .9rem; }
 .field > span { font-weight: 600; }
-.field input, .field select, .field textarea { width: 100%; min-height: 48px; border: 2px solid var(--husk); border-radius: 12px; padding: 10px 12px; background: var(--white); font-size: 16px; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--chili); }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; background: #f8fafc; font-size: 16px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #f97316; background: var(--white); }
 .field select:disabled { background: var(--cream); color: var(--muted); }
 .field [aria-invalid="true"] { border-color: var(--chili); background: #FFF1EF; }
 .row-2 { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
