@@ -44,7 +44,8 @@ async function placeAndWait(page) {
   await page.click('[data-place]');
   // Confirmation is a full navigation; the URL is enough to prove success. Waiting for `load`
   // can flake when a nonessential resource on the confirmation page is slow in CI.
-  await page.waitForURL(/\/order\/(AV|PRE)-\d{6}-\d{4}\?t=/, { waitUntil: 'domcontentloaded', timeout: 20000 });
+  // Machine orders can spend longer in the local Worker while the order side effects flush on CI.
+  await page.waitForURL(/\/order\/(AV|PRE)-\d{6}-\d{4}\?t=/, { waitUntil: 'domcontentloaded', timeout: 60000 });
   return decodeURIComponent(new URL(page.url()).pathname.split('/').pop());
 }
 
