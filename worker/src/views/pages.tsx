@@ -417,7 +417,7 @@ export function CheckoutForm(p: { wallets: Array<{ wallet: string; number: strin
           </fieldset>
           <fieldset class="co-step">
             <legend><span class="step-no">২</span>ডেলিভারি ঠিকানা</legend>
-            <label class="field"><span>সম্পূর্ণ ঠিকানা <b class="req">*</b></span><textarea name="addressLine" rows={3} autocomplete="street-address" placeholder="গ্রামের নাম লিখুন" maxlength={300} required /></label>
+            <label class="field"><span>সম্পূর্ণ ঠিকানা <b class="req">*</b></span><textarea name="addressLine" rows={3} autocomplete="street-address" placeholder="সম্পূর্ণ ঠিকানা লিখুন" maxlength={300} required /></label>
             <label class="field"><span>অতিরিক্ত নোট <small class="opt">ঐচ্ছিক</small></span><textarea name="note" rows={2} maxlength={500} placeholder="যেমন: বিকেলে ডেলিভারি দিলে ভালো হয়" /></label>
             <div class="co-areas">
               <h3>ডেলিভারি চার্জ <b class="req">*</b></h3>
